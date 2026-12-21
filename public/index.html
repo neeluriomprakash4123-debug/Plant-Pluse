@@ -1,1 +1,263 @@
-<!-- PlantPulse AgroVision frontend -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlantPulse: AgroVision — Crop Disease Detection & Farmer Advisory</title>
+  <meta name="description" content="AI-powered crop disease detection with English, Telugu, and Hindi support and offline AgroVision-QAT fallback reliability." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌿</div>
+        <div>
+          <div class="brand-title">PlantPulse <span class="brand-badge">AgroVision</span></div>
+          <div class="brand-sub">Woxsen University • SIP 2025–2029</div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div id="modeBadge" class="mode-pill mode-checking">
+          <span class="dot"></span>
+          <span id="modeBadgeText">Detecting mode...</span>
+        </div>
+
+        <div class="lang-switch" role="group" aria-label="Language selection">
+          <button type="button" class="lang-btn active" data-lang="en">English</button>
+          <button type="button" class="lang-btn" data-lang="te">తెలుగు</button>
+          <button type="button" class="lang-btn" data-lang="hi">हिन्दी</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1 id="heroTagline">AI-Powered Crop Disease Detection & Farmer Advisory</h1>
+        <p id="heroSubtitle">Upload a crop leaf photo for instant diagnosis, disease causes, preventive steps, and pesticide dosage — works online and offline with automatic fallback.</p>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-chip">
+          <strong>97.3%</strong>
+          <span>Lab Accuracy</span>
+        </div>
+        <div class="metric-chip">
+          <strong>91.8%</strong>
+          <span>Field Accuracy</span>
+        </div>
+        <div class="metric-chip">
+          <strong>187K</strong>
+          <span>Training Images</span>
+        </div>
+        <div class="metric-chip">
+          <strong>3 Languages</strong>
+          <span>EN • TE • HI</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="nav-tabs-wrap">
+    <div class="container nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-tab="detect" id="tabDetect">🔬 Detect Disease</button>
+      <button type="button" class="nav-tab" data-tab="library" id="tabLibrary">📚 Crop Library</button>
+      <button type="button" class="nav-tab" data-tab="history" id="tabHistory">🕒 Scan History</button>
+      <button type="button" class="nav-tab" data-tab="research" id="tabResearch">📄 AgroVision Paper</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- TAB 1: DETECT DISEASE -->
+    <section id="panel-detect" class="tab-panel active">
+      <div class="detect-grid">
+        <!-- Left Column: Upload & Visual Inspector -->
+        <div class="card upload-card">
+          <div class="card-header">
+            <h2 id="uploadTitle">Upload or Capture Leaf Image</h2>
+            <label class="toggle-outage" title="Test PlantPulse fallback reliability when Cloud AI or network fails">
+              <input type="checkbox" id="simulateOutageToggle" />
+              <span>Simulate Cloud Outage (Test Fallback)</span>
+            </label>
+          </div>
+
+          <div id="dropZone" class="drop-zone" tabindex="0">
+            <input type="file" id="leafFileInput" accept="image/*" capture="environment" hidden />
+            <div class="drop-prompt" id="dropPrompt">
+              <div class="upload-icon">📷</div>
+              <p id="uploadHint">Drag & drop a leaf photo (JPG, PNG, WebP) or click to browse, or try a sample leaf below.</p>
+              <span class="btn-outline">Choose Leaf Photo</span>
+            </div>
+            <div id="previewContainer" class="preview-container hidden">
+              <img id="leafPreviewImg" alt="Uploaded crop leaf preview" />
+              <div class="preview-meta">
+                <span id="previewFileName">sample.jpg</span>
+                <button type="button" id="changePhotoBtn" class="btn-link">Change photo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="cropSelect" id="cropSelectLabel">Select Crop (Optional — Auto-detect if unsure)</label>
+            <select id="cropSelect">
+              <option value="auto" id="cropAutoOpt">Auto-Detect Crop</option>
+              <option value="tomato">Tomato / Potato (టమాటా / टमाटर)</option>
+              <option value="rice">Rice / Paddy (వరి / धान)</option>
+              <option value="cotton">Cotton (పత్తి / कपास)</option>
+              <option value="maize">Maize / Corn (మొక్కజొన్న / मक्का)</option>
+              <option value="chilli">Chilli / Pepper (మిరప / मिर्च)</option>
+            </select>
+          </div>
+
+          <button type="button" id="analyzeBtn" class="btn-primary" disabled>
+            <span id="analyzeBtnText">Analyze Leaf with AgroVision</span>
+          </button>
+
+          <!-- Extracted Visual Signature Bars -->
+          <div id="visualInspector" class="visual-inspector hidden">
+            <h3>AgroVision Leaf Pixel & Lesion Telemetry</h3>
+            <div class="telemetry-bars" id="telemetryBars"></div>
+          </div>
+
+          <div class="samples-section">
+            <h3 id="sampleTitle">Quick Test Samples (Simulated Field Leaves):</h3>
+            <div id="sampleGrid" class="sample-grid"></div>
+          </div>
+        </div>
+
+        <!-- Right Column: Diagnostic Report -->
+        <div class="card report-card">
+          <div id="reportPlaceholder" class="report-placeholder">
+            <div class="placeholder-art">🌱</div>
+            <h3>Ready for Crop Diagnosis</h3>
+            <p>Upload a leaf image or click any sample leaf on the left to view causes, preventive measures, and multilingual pesticide recommendations.</p>
+          </div>
+
+          <div id="reportContent" class="report-content hidden">
+            <div class="report-top">
+              <div>
+                <div class="report-kicker">
+                  <span id="resultTitle">Diagnostic Report</span>
+                  <span id="faoBadge" class="fao-badge">FAO: ---</span>
+                </div>
+                <h2 id="resDiseaseName">---</h2>
+                <div id="resCropName" class="res-crop">---</div>
+              </div>
+              <button type="button" id="speakBtn" class="btn-speak">
+                🔊 <span id="speakBtnText">Read Report Aloud</span>
+              </button>
+            </div>
+
+            <div id="fallbackAlert" class="fallback-alert hidden">
+              <span>🛡️</span>
+              <div id="fallbackAlertText"></div>
+            </div>
+
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-label" id="confidenceLabel">Confidence</span>
+                <strong id="resConfidence">--%</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label" id="severityLabel">Estimated Severity</span>
+                <strong id="resSeverity">--</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label" id="latencyLabel">Inference Time</span>
+                <strong id="resLatency">-- ms</strong>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label" id="pathogenLabel">Pathogen Category</span>
+                <strong id="resPathogen">--</strong>
+              </div>
+            </div>
+
+            <div class="engine-line">
+              <span id="engineLabel">Inference Engine</span>: <strong id="resEngine">--</strong>
+            </div>
+
+            <div class="advisory-block">
+              <h3 id="causesTitle">Disease Causes</h3>
+              <p id="resCauses"></p>
+            </div>
+
+            <div class="advisory-block">
+              <h3 id="symptomsTitle">Observed Visual Symptoms</h3>
+              <p id="resSymptoms"></p>
+            </div>
+
+            <div class="advisory-block">
+              <h3 id="preventiveTitle">Preventive Measures</h3>
+              <ul id="resPreventive" class="bullet-list"></ul>
+            </div>
+
+            <div class="advisory-block pesticide-box">
+              <h3 id="pesticideTitle">Recommended Pesticides & Usage Instructions</h3>
+              <div class="pesticide-name" id="resPesticideName"></div>
+              <p id="resPesticideDosage"></p>
+            </div>
+
+            <div class="advisory-block organic-box">
+              <h3 id="organicTitle">Organic / Low-Cost Remedies</h3>
+              <p id="resOrganic"></p>
+            </div>
+
+            <div id="differentialBox" class="differential-box hidden">
+              <h4>Differential Top-3 Candidates</h4>
+              <div id="differentialList" class="diff-list"></div>
+            </div>
+
+            <div class="disclaimer-box" id="disclaimerText"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CROP LIBRARY -->
+    <section id="panel-library" class="tab-panel">
+      <div class="card">
+        <div class="library-header">
+          <h2 id="libraryTitle">Supported Crops & Disease Knowledge Base</h2>
+          <input type="search" id="librarySearchInput" class="search-input" placeholder="Search crop, disease, or pathogen..." />
+        </div>
+        <div id="libraryGrid" class="library-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCAN HISTORY -->
+    <section id="panel-history" class="tab-panel">
+      <div class="card">
+        <div class="history-header">
+          <h2 id="historyTitle">Recent Field Scans</h2>
+          <button type="button" id="clearHistoryBtn" class="btn-danger-outline">Clear History</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: AGROVISION PAPER & TEAM -->
+    <section id="panel-research" class="tab-panel">
+      <div class="research-grid" id="researchContent"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>PlantPulse: AgroVision</strong> — School of Technology, Woxsen University, Hyderabad (SIP 2025–2029)
+      </div>
+      <div>
+        Guided by Dr. Roopa Vappula & Dr. Nagaraju Dharavat • CARE Principles Compliant
+      </div>
+    </div>
+  </footer>
+
+  <canvas id="analysisCanvas" width="224" height="224" hidden></canvas>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
