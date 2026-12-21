@@ -14,7 +14,7 @@ Requires **Node.js 20+** (zero `npm install` needed):
 ```bash
 npm start
 ```
-Open: `http://localhost:3000`
+Open: https://plantpulse-agrovision.onrender.com
 
 Run automated API tests:
 ```bash
