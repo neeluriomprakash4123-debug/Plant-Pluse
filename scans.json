@@ -1,0 +1,83 @@
+[
+  {
+    "id": "scan-1797574092317-d8fb",
+    "timestamp": "2026-12-18T06:08:12.317Z",
+    "region": "Field Upload",
+    "fileName": "sample-tomato-early-blight.svg",
+    "diseaseId": "tomato-early-blight",
+    "crop": {
+      "en": "Tomato",
+      "te": "టమాటా",
+      "hi": "टमाटर"
+    },
+    "disease": {
+      "en": "Early Blight (Target Spot)",
+      "te": "ఆకు మచ్చ తెగులు (Early Blight)",
+      "hi": "अगेती झुलसा (Early Blight)"
+    },
+    "confidence": 96.4,
+    "severity": {
+      "en": "Advanced Stage (> 42% affected)",
+      "te": "తీవ్ర దశ (> 42% ప్రభావితం)",
+      "hi": "गंभीर अवस्था (> 42% प्रभावित)"
+    },
+    "engine": "AgroVision-QAT Local Fallback Engine",
+    "fallbackUsed": true,
+    "latencyMs": 118,
+    "agronomistConfirmed": true
+  },
+  {
+    "id": "scan-seed-001",
+    "timestamp": "2026-12-17T09:15:00.000Z",
+    "region": "Telangana Field Campaign",
+    "fileName": "telangana_rice_leaf_04.jpg",
+    "diseaseId": "rice-blast",
+    "crop": {
+      "en": "Rice (Paddy)",
+      "te": "వరి (Paddy)",
+      "hi": "धान (चावल)"
+    },
+    "disease": {
+      "en": "Rice Leaf Blast",
+      "te": "వరి అగ్గి తెగులు (Leaf Blast)",
+      "hi": "धान का झोंका रोग (Leaf Blast)"
+    },
+    "confidence": 95.8,
+    "severity": {
+      "en": "Moderate Stage (18%–42% affected)",
+      "te": "మధ్యస్థ దశ (18%–42% ప్రభావితం)",
+      "hi": "मध्यम अवस्था (18%–42% प्रभावित)"
+    },
+    "engine": "AgroVision-QAT Local Fallback Engine",
+    "fallbackUsed": true,
+    "latencyMs": 142,
+    "agronomistConfirmed": true
+  },
+  {
+    "id": "scan-seed-002",
+    "timestamp": "2026-12-17T11:40:00.000Z",
+    "region": "Woxsen Agri-Test Plot",
+    "fileName": "tomato_plot_b2.jpg",
+    "diseaseId": "tomato-early-blight",
+    "crop": {
+      "en": "Tomato",
+      "te": "టమాటా",
+      "hi": "टमाटर"
+    },
+    "disease": {
+      "en": "Early Blight (Target Spot)",
+      "te": "ఆకు మచ్చ తెగులు (Early Blight)",
+      "hi": "अगेती झुलसा (Early Blight)"
+    },
+    "confidence": 94.6,
+    "severity": {
+      "en": "Early Stage (< 18% leaf area)",
+      "te": "ప్రారంభ దశ (< 18% ఆకు భాగం)",
+      "hi": "प्रारंभिक अवस्था (< 18% पत्ती)"
+    },
+    "engine": "AgroVision-QAT Local Fallback Engine",
+    "fallbackUsed": true,
+    "latencyMs": 158,
+    "agronomistConfirmed": false
+  }
+]
