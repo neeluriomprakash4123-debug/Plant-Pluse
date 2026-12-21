@@ -2,16 +2,16 @@
   "name": "plantpulse-agrovision",
   "version": "1.0.0",
   "description": "PlantPulse: AgroVision — Farmer-friendly AI-powered crop disease detection web application with multilingual support (English, Telugu, Hindi) and offline/fallback reliability.",
-  "main": "server/index.js",
+  "main": "main": "index.js",
   "type": "module",
   "engines": {
     "node": ">=20.0.0"
   },
-  "scripts": {
-    "start": "node server/index.js",
-    "dev": "node --watch server/index.js",
-    "test": "node tests/api.test.js"
-  },
+ "scripts": {
+  "start": "node index.js",
+  "dev": "node --watch index.js",
+  "test": "node api.test.js"
+},
   "keywords": [
     "plantpulse",
     "agrovision",
