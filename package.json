@@ -1,7 +1,7 @@
 {
   "name": "plantpulse-agrovision",
   "version": "1.0.0",
-  "description": "PlantPulse: AgroVision - AI-powered crop disease detection and multilingual farmer advisory.",
+  "description": "PlantPulse: AgroVision — Farmer-friendly AI-powered crop disease detection web application with multilingual support (English, Telugu, Hindi) and offline/fallback reliability.",
   "main": "index.js",
   "type": "module",
   "engines": {
@@ -20,6 +20,6 @@
     "multilingual",
     "woxsen-university"
   ],
-  "author": "PlantPulse Team - Woxsen University SIP",
+  "author": "Koti Sai Aneerudh, Ponna Bharath, Pulipati Siddhartha, Neeluri Omprakash (Woxsen University SIP 2025-2029)",
   "license": "MIT"
 }
