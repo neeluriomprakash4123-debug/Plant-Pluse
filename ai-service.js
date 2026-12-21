@@ -2,7 +2,7 @@ import {
   DISEASE_DATABASE,
   buildDiagnosticPayload,
   runAgroVisionFallback
-} from "../public/js/agrovision-core.js";
+} from "./agrovision-core.js"
 
 /**
  * Hybrid AI + Reliable Fallback Inference Service
