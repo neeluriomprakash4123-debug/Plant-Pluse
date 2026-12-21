@@ -15,7 +15,7 @@ import { addScan, clearScans, confirmScan, listScans } from "./store.js";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = __dirname;
-const PUBLIC_DIR = ROOT_DIR;
+const PUBLIC_DIR = path.join(ROOT_DIR, "public");
 const UPLOADS_DIR = path.join(ROOT_DIR, "uploads");
 
 loadEnvFile(path.join(ROOT_DIR, ".env"));
