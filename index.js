@@ -8,14 +8,14 @@ import {
   DISEASE_DATABASE,
   PROJECT_METADATA,
   SAMPLE_LEAVES
-} from "../public/js/agrovision-core.js";
+} from "./agrovision-core.js";
 import { analyzeLeafServer } from "./ai-service.js";
 import { addScan, clearScans, confirmScan, listScans } from "./store.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, "..");
-const PUBLIC_DIR = path.join(ROOT_DIR, "public");
+const ROOT_DIR = __dirname;
+const PUBLIC_DIR = ROOT_DIR;
 const UPLOADS_DIR = path.join(ROOT_DIR, "uploads");
 
 loadEnvFile(path.join(ROOT_DIR, ".env"));
